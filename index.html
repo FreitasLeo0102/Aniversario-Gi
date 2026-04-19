@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Gi 💙 | Feliz Aniversario</title>
+    <link rel="icon" href="IMGs/icon.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(180deg, #0f172a, #1e3a8a);
+            color: #e2e8f0;
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #60a5fa;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 1.2rem;
+        }
+
+        /* CARROSSEL 100% PERFEITO */
+        .carousel {
+            position: relative;
+            width: 90vw;
+            max-width: 650px;
+            height: 500px;
+            margin: 40px auto;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            background: #000;
+        }
+
+        .slides {
+            display: flex;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+            position: relative;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .slide img,
+        .slide video {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .slide video {
+            background: #111;
+            border-radius: 15px;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(96, 165, 250, 0.95);
+            border: none;
+            color: white;
+            font-size: 22px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(96, 165, 250, 0.4);
+        }
+
+        .carousel-btn:hover {
+            background: #3b82f6;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 12px 35px rgba(96, 165, 250, 0.6);
+        }
+
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .dot.active {
+            background: #60a5fa;
+            transform: scale(1.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .dot:hover { background: rgba(96, 165, 250, 0.8); }
+
+        .carta {
+            max-width: 750px;
+            margin: 60px auto;
+            padding: 50px 40px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .carta h2 {
+            color: #60a5fa;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+
+        .carta p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        /* 🎨 DECORAÇÕES COM IMGS - SEM ROTAÇÃO */
+        .decor {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            opacity: 0.5;
+            z-index: 1;
+            animation: float 12s infinite ease-in-out;
+        }
+
+        .decor img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        .d1 {
+            top: 15vh;
+            left: 8vw;
+            animation-duration: 14s;
+        }
+
+        .d2 {
+            top: 45vh;
+            right: 10vw;
+            animation-duration: 16s;
+            animation-delay: -2s;
+        }
+
+        .d3 {
+            bottom: 35vh;
+            left: 12vw;
+            animation-duration: 15s;
+            animation-delay: -5s;
+        }
+
+        .d4 {
+            bottom: 25vh;
+            right: 8vw;
+            animation-duration: 13s;
+            animation-delay: -8s;
+        }
+
+        footer {
+            margin: 60px 0;
+            opacity: 0.7;
+            font-size: 1.2rem;
+        }
+
+        footer a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 700;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #1d7bee;
+            text-shadow: 0 2px 4px rgba(96, 165, 250, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .carousel {
+                width: 95vw;
+                height: 400px;
+                margin: 30px auto;
+            }
+
+            .carousel-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+
+            .prev-btn { left: 15px; }
+            .next-btn { right: 15px; }
+
+            .decor {
+                width: 60px;
+                height: 60px;
+            }
+
+            .carta {
+                margin: 40px 20px;
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 🎨 DECORAÇÕES COM IMGS -->
+    <div class="decor d1">
+        <img src="IMGs/decor 01.png" alt="Decor 1" loading="lazy">
+    </div>
+    <div class="decor d2">
+        <img src="IMGs/decor 02.png" alt="Decor 2" loading="lazy">
+    </div>
+    <div class="decor d3">
+        <img src="IMGs/decor 03.jpg" alt="Decor 3" loading="lazy">
+    </div>
+    <div class="decor d4">
+        <img src="IMGs/decor 04.png" alt="Decor 4" loading="lazy">
+    </div>
+
+    <header>
+        <h1>Para Gi</h1>
+        <h1>💙</h1>
+        <p>Feliz 18 Anos</p>
+    </header>
+
+    <div class="carousel">
+        <div class="slides" id="slides">
+            <div class="slide"><img src="IMGs/Foto 01.jpeg" alt="1" loading="lazy"></div>
+            <div class="slide"><video src="IMGs/Foto 02.mp4" muted loop playsinline preload="auto"></video></div>
+            <div class="slide"><img src="IMGs/Foto 3.jpeg" alt="2" loading="lazy"></div>
+            <div class="slide"><img src="IMGs/Foto 04.jpeg" alt="3" loading="lazy"></div>
+            <div class="slide"><img src="IMGs/Foto 05.jpeg" alt="4" loading="lazy"></div>
+            <div class="slide"><img src="IMGs/Foto 06.jpeg" alt="5" loading="lazy"></div>
+            <div class="slide"><img src="IMGs/Foto 07.jpeg" alt="6" loading="lazy"></div>
+            <div class="slide"><img src="IMGs/Foto 08.jpeg" alt="7" loading="lazy"></div>
+            <div class="slide"><img src="IMGs/Foto 09.jpeg" alt="8" loading="lazy"></div>
+            <div class="slide"><img src="IMGs/Foto 10.jpeg" alt="9" loading="lazy"></div>
+            <div class="slide"><img src="IMGs/Foto 11.jpeg" alt="10" loading="lazy"></div>
+            <div class="slide"><img src="IMGs/Foto 12.jpeg" alt="11" loading="lazy"></div>
+            <div class="slide"><img src="IMGs/Foto 13.jpeg" alt="12" loading="lazy"></div>
+            <div class="slide"><img src="IMGs/Foto 14.jpeg" alt="13" loading="lazy"></div>
+            <div class="slide"><img src="IMGs/Foto 15.jpeg" alt="14" loading="lazy"></div>
+        </div>
+        <button class="carousel-btn prev-btn" onclick="nextSlide(-1)">❮</button>
+        <button class="carousel-btn next-btn" onclick="nextSlide(1)">❯</button>
+    </div>
+
+    <div class="dots" id="dots"></div>
+
+    <section class="carta">
+        <h2>Gi,</h2>
+        <p>feliz 18.</p>
+        <p>eu fiquei pensando no que escrever aqui, mas no fim eu só queria falar de você mesmo.</p>
+        <p>você é uma das pessoas mais importantes da minha vida, e não é por um motivo específico — é pelo jeito que você é. você é muito inteligente, mas não só nisso, é no jeito que você vê as coisas, no jeito que você existe. estar com você sempre deixa tudo mais leve, mais interessante.</p>
+        <p>eu gosto muito de ter você por perto, de verdade.</p>
+        <p>e tem uma coisa que eu quase nunca falo, mas devia: <strong>eu amo você.</strong></p>
+        <p style="margin-top: 30px; font-size: 1.2rem;"><br><em>Leleo</em></p>
+    </section>
+
+    <footer>feito por <a href="https://github.com/FreitasLeo0102" target="_blank">Leleo</a></footer>
+
+    <script>
+        let currentIndex = 0;
+        const slides = document.getElementById('slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+        const dotsContainer = document.getElementById('dots');
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+        const allDots = document.querySelectorAll('.dot');
+
+        function updateDots() {
+            allDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+            updateDots();
+            playCurrentVideo();
+        }
+
+        function nextSlide(direction) {
+            currentIndex = (currentIndex + direction + totalSlides) % totalSlides;
+            slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+            updateDots();
+            playCurrentVideo();
+        }
+
+        function playCurrentVideo() {
+            document.querySelectorAll('video').forEach((video, index) => {
+                if (index === currentIndex) {
+                    video.play().catch(e => console.log('Auto play bloqueado'));
+                } else {
+                    video.pause();
+                }
+            });
+        }
+
+        let autoSlideInterval = setInterval(() => nextSlide(1), 4500);
+
+        document.querySelector('.carousel').addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+        document.querySelector('.carousel').addEventListener('mouseleave', () => {
+            autoSlideInterval = setInterval(() => nextSlide(1), 4500);
+        });
+
+        let touchStartX = 0;
+        document.querySelector('.carousel').addEventListener('touchstart', e => {
+            touchStartX = e.touches[0].clientX;
+        });
+        document.querySelector('.carousel').addEventListener('touchend', e => {
+            const touchEndX = e.changedTouches[0].clientX;
+            if (touchStartX - touchEndX > 50) nextSlide(1);
+            if (touchEndX - touchStartX > 50) nextSlide(-1);
+        });
+
+        updateDots();
+        playCurrentVideo();
+    </script>
+</body>
+
+</html>
